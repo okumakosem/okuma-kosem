@@ -6,4 +6,4 @@ Her gün İngilizce (B1) ve İspanyolca (A1) kısa okuma yazıları. Kelimeye ba
 - `data/`: yazılar ve çevirileri
 - `araclar/`: yazıları hazırlayan betikler, sözlükler ve sıradaki dizi bölümleri
 
-"Orijinal metin" işaretli yazılar VOA Learning English'ten alınmıştır (kamu malı). Kaynaklar her yazının sonunda yazar. Yazı tipleri: Atkinson Hyperlegible Next, Pixelify Sans (SIL OFL).
+"Orijinal metin" işaretli yazılar VOA Learning English'ten alınmıştır (kamu malı). Kaynaklar her yazının sonunda yazar. Fotoğraflar: Pexels. Yazı tipleri: Figtree, Literata (SIL OFL).

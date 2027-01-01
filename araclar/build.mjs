@@ -12,8 +12,8 @@ for (const f of fs.readdirSync(path.join(dir, "in")).filter(f => f.endsWith(".tx
   const err = m => { bad++; console.log(`HATA ${f}: ${m}`); };
   if (cut < 0) { err("=== satırı yok"); continue; }
   const m = {}; for (const l of raw.slice(0, cut).split("\n")) { const i = l.indexOf(":"); if (i > 0) m[l.slice(0, i).trim()] = l.slice(i + 1).trim(); }
-  for (const k of ["id", "lang", "level", "date", "order", "kind", "art", "title", "titleTr", "teaser", "source", "mode"]) if (!m[k]) err(`${k} eksik`);
-  if (!ARTS.includes(m.art)) err("art geçersiz: " + m.art); if (!KINDS.includes(m.kind)) err("kind geçersiz: " + m.kind);
+  for (const k of ["id", "lang", "level", "date", "order", "kind", "img", "title", "titleTr", "teaser", "source", "mode"]) if (!m[k]) err(`${k} eksik`);
+  m.art ||= "city"; if (!ARTS.includes(m.art)) err("art geçersiz: " + m.art); if (!/^\d{3,12}$/.test(m.img || "")) err("img Pexels numarası olmalı"); if (!KINDS.includes(m.kind)) err("kind geçersiz: " + m.kind);
   if (!/^\d{4}-\d\d-\d\d-(en|es)-\d$/.test(m.id) || !m.id.startsWith(m.date + "-" + m.lang)) err("id geçersiz");
   if (m.url && !m.url.startsWith("https://")) err("url https değil");
   if (!["original", "adapted", "traditional"].includes(m.mode)) err("mode geçersiz");
@@ -37,7 +37,7 @@ for (const f of fs.readdirSync(path.join(dir, "in")).filter(f => f.endsWith(".tx
     if (Object.keys(W).length) o.w = W; if (p.length) o.p = p;
   }
   for (const [t, s] of miss) err(`anlamı yok: ${t}   <- ${s}`);
-  const words = n - toks(m.title).length, meta = { lang: m.lang, level: m.level, date: m.date, order: +m.order, kind: m.kind, art: m.art, title: m.title, titleTr: m.titleTr, teaser: m.teaser, words, min: Math.max(1, Math.round(words / (m.lang === "es" ? 70 : 130))), source: m.source, url: m.url || "", mode: m.mode };
+  const words = n - toks(m.title).length, meta = { lang: m.lang, level: m.level, date: m.date, order: +m.order, kind: m.kind, art: m.art, img: m.img, imgBy: m.imgBy || "", title: m.title, titleTr: m.titleTr, teaser: m.teaser, words, min: Math.max(1, Math.round(words / (m.lang === "es" ? 70 : 130))), source: m.source, url: m.url || "", mode: m.mode };
   if (m.series) { const [a, b] = m.series.split("|").map(x => x.trim()); const [i, t] = b.split("/"); meta.series = { name: a, part: +i, of: +t }; }
   fs.writeFileSync(path.join(dir, "out", `texts__${m.id}.json`), JSON.stringify(meta)); fs.writeFileSync(path.join(dir, "out", `bodies__${m.id}.json`), JSON.stringify({ title: sents[0][0], paras: P.map(s => ({ s })), d }));
   console.log(`${f}: ${words} kelime, ${P.length} paragraf` + (Object.keys(auto).length ? `\n  sözlükten otomatik (bağlama uyuyor mu bak): ${Object.entries(auto).map(([a, b]) => a + "=" + b).join(", ")}` : ""));
