@@ -11,6 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://images.pexels.com">
+<script>try{const t=localStorage.getItem("tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <style>
 @font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
@@ -20,6 +21,7 @@
 @font-face{font-family:Literata;font-style:italic;font-weight:200 900;font-display:swap;src:url(fonts/literata-latin-ext-wght-italic.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
 
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101214);--card:light-dark(#f4f4f2,#1b1e22);--up:light-dark(#fff,#262a30);--ink:light-dark(#17191c,#f3f4f5);--soft:light-dark(#62676f,#a3a9b2);--line:light-dark(#e6e6e3,#2b2f35);--a:light-dark(#2459e0,#8aabff);--b:#2a62f0;--tint:light-dark(#e9effe,#1d2a4d);--ok:light-dark(#0c7d5d,#58d3ac)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 body[data-k=es]{--a:light-dark(#c43d1e,#ff9b80);--b:#d9482a;--tint:light-dark(#fdece7,#4a241b)}
 body[data-k=words]{--a:light-dark(#0c7d5d,#58d3ac);--b:#0e8463;--tint:light-dark(#e2f4ee,#12392d)}
 *{box-sizing:border-box;min-width:0}
@@ -40,6 +42,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 #top{padding-top:calc(22px + env(safe-area-inset-top))}
 #top .hi{display:flex;justify-content:space-between;align-items:center;gap:14px}#top small{color:var(--soft);font-size:15px;font-weight:550}#top h1{font-size:30px;margin-top:1px}
 #me{width:46px;height:46px;border-radius:50%;background:var(--tint);color:var(--a);font-weight:750;font-size:19px;display:grid;place-items:center;flex:none}
+.rt{display:flex;gap:10px}.rt .tm{width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center}
 #seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:16px;padding:4px;margin-top:20px;max-width:440px}#seg button{min-height:46px;border-radius:12px;font-weight:650;color:var(--soft);display:flex;align-items:center;justify-content:center;gap:8px}#seg [aria-pressed=true]{background:var(--up);color:var(--ink);box-shadow:0 1px 4px #0002}
 #seg b{font-size:13px;font-weight:700;background:var(--line);border-radius:7px;padding:1px 7px}#seg [aria-pressed=true] b{background:var(--b);color:#fff}
 main{padding-block:22px calc(120px + env(safe-area-inset-bottom))}
@@ -80,7 +83,7 @@ main{padding-block:22px calc(120px + env(safe-area-inset-bottom))}
 #bub{position:absolute;z-index:6;background:var(--up);color:var(--ink);width:max-content;min-width:190px;max-width:min(370px,calc(100vw - 28px));padding:16px;border-radius:22px;box-shadow:0 12px 44px #0005,0 0 0 1px var(--line);line-height:1.4;user-select:none;-webkit-user-select:none;animation:pop .14s ease-out}@keyframes pop{from{transform:scale(.94);opacity:0}}
 #bub .o{font-size:15px;color:var(--soft)}#bub .m{font-weight:750;font-size:21px;line-height:1.25;letter-spacing:-.01em}#bub .it+.it{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}#bub .it+.it .m{font-size:17px}#bub .c{font-size:17px;padding-bottom:13px;margin-bottom:13px;border-bottom:1px solid var(--line)}
 #bub .r{display:flex;gap:8px;margin-top:11px}#bub button{min-height:44px;border-radius:13px;background:var(--b);color:#fff;font-weight:700;font-size:15px;padding:0 16px;display:flex;align-items:center;gap:7px}#bub .sp{background:var(--card);color:var(--ink);width:44px;padding:0;justify-content:center}#bub .dn{background:var(--tint);color:var(--a)}#bub svg{width:19px;height:19px}
-#bub .hp{height:4px;border-radius:4px;background:var(--line);margin-top:13px;overflow:hidden}#bub .hp i{display:block;height:100%;width:0;background:var(--b);animation:g .65s linear forwards}@keyframes g{to{width:100%}}
+#bub .hp{height:4px;border-radius:4px;background:var(--line);margin-top:13px;overflow:hidden}#bub .hp i{display:block;height:100%;width:0;background:var(--b);animation:g 1.02s linear forwards}@keyframes g{to{width:100%}}
 #end{background:var(--card);border-radius:24px;padding:20px;margin-top:34px}#end h2{font-size:21px;margin-bottom:14px}.opt{display:grid;grid-auto-flow:column;gap:8px;margin-bottom:10px}#next .sec{margin-top:30px}.opt button{min-height:50px;border-radius:14px;background:var(--up);font-weight:650;box-shadow:inset 0 0 0 1.5px var(--line)}.opt [aria-pressed=true]{background:var(--tint);color:var(--a);box-shadow:inset 0 0 0 2px var(--a)}#fin{margin-top:8px}
 #src{font-size:14px;color:var(--soft);margin:18px 2px 0}#src a{color:var(--a)}
 #play{position:fixed;z-index:5;inset:auto 0 calc(18px + env(safe-area-inset-bottom));margin:auto;width:max-content;display:flex;background:light-dark(#17191c,#f3f4f5);color:light-dark(#fff,#101214);border-radius:30px;box-shadow:0 10px 34px #0005}#play button{min-height:56px;padding:0 22px;font-weight:700;display:flex;align-items:center;gap:9px}#play #sp{border-left:1px solid light-dark(#ffffff2b,#0000001f);padding:0 20px;font-weight:600}
@@ -98,11 +101,11 @@ main{padding-block:22px calc(120px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body data-k="en">
-<header id="top" class="wrap"><div class="hi"><div><small id="dt"></small><h1 id="ttl">Okuma Köşem</h1></div><button id="me" aria-label="Ayarlar"></button></div>
+<header id="top" class="wrap"><div class="hi"><div><small id="dt"></small><h1 id="ttl">Okuma Köşem</h1></div><div class="rt"><button class="tm"></button><button id="me" aria-label="Ayarlar"></button></div></div>
 <div id="seg"><button data-l="en">İngilizce <b></b></button><button data-l="es">İspanyolca <b></b></button></div></header>
 <main class="wrap"><section id="home"></section><section id="arch" hidden></section>
 <section id="words" hidden><div id="due"></div><input class="in" id="q" type="search" placeholder="Kelimelerimde ara" aria-label="Kelimelerimde ara" autocomplete="off"><div class="chips" id="wf"></div><div id="wl"></div></section></main>
-<article id="rd" hidden><div id="bar"><button id="back" aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="bt"></span><button id="fm" aria-label="Yazıyı küçült">A−</button><button id="fp" aria-label="Yazıyı büyüt">A+</button><i id="pg"></i></div>
+<article id="rd" hidden><div id="bar"><button id="back" aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="bt"></span><button class="tm"></button><button id="fm" aria-label="Yazıyı küçült">A−</button><button id="fp" aria-label="Yazıyı büyüt">A+</button><i id="pg"></i></div>
 <div class="ph" id="cover"></div><div id="sheet"><div id="txt"></div><div id="end" hidden><h2>Nasıldı?</h2><div class="opt" id="o1"></div><div class="opt" id="o2"></div><button class="btn w" id="fin">Okudum</button></div><div id="next"></div><p id="src"></p></div>
 <div id="play" hidden><button id="pl"></button><button id="sp"></button></div></article>
 <div id="bub" role="status" hidden></div>
@@ -165,6 +168,12 @@ document.addEventListener("load",e=>{if(e.target.tagName==="IMG")e.target.classL
 function toast(m,act,fn){const t=$("toast");t.innerHTML=`<span>${esc(m)}</span>`+(act?`<button>${esc(act)}</button>`:"");if(act)t.lastChild.onclick=()=>{t.hidden=true;fn()};t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,act?6000:2600)}
 const fail=()=>toast("Kaydedilemedi, tekrar dene.");
 
+/* ---- gece modu ---- */
+const MOON=I('<path d="M20 14.500A8.500 8.500 0 019.500 4a8.500 8.500 0 1010.500 10.500z"/>'),SUN=I('<path d="M12 8a4 4 0 100 8 4 4 0 000-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/>'),mq=matchMedia("(prefers-color-scheme: dark)");
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":mq.matches};
+function themeV(){const d=dark();document.querySelectorAll(".tm").forEach(b=>{b.innerHTML=d?SUN:MOON;b.setAttribute("aria-label",d?"Gündüz moduna geç":"Gece moduna geç")});document.querySelectorAll("meta[name=theme-color]").forEach(m=>m.content=d?"#101214":"#ffffff")}
+document.querySelectorAll(".tm").forEach(b=>b.onclick=()=>{const t=dark()?"light":"dark";document.documentElement.dataset.theme=t;ls.set("tema",t);themeV()});mq.addEventListener("change",themeV);themeV();
+
 /* ---- üst bölüm ---- */
 function head(){document.body.dataset.k=cur?cur.lang:ses||tab==="words"?"words":lang;const n=ls.get("ad")||"",h=new Date().getHours();
   $("dt").textContent=new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});
@@ -203,7 +212,7 @@ async function open(id){const t=texts.find(x=>x.id===id);if(!t||!db)return false
   $("cover").innerHTML=src(t,1100,760)?`<img src="${src(t,1100,760)}" alt="">`:"";$("bt").textContent=t.title;$("txt").innerHTML="";$("end").hidden=true;$("src").innerHTML=$("next").innerHTML="";const sh=$("sheet");sh.style.animation="none";sh.offsetWidth;sh.style.animation="";
   try{const s=await db.doc("bodies/"+id).get();if(cur!==t)return true;if(!s.exists)throw 0;body=s.data()}catch{$("txt").innerHTML="<p>Yazı açılamadı. İnternetini kontrol edip tekrar dene.</p>";return true}
   S=[body.title];let h=`<div class="tag">${tag(t)} <span>${meta(t)} · ${esc(t.words)} kelime</span></div><h1>${sentence(body.title,0)}</h1><p id="lead" lang="tr">${esc(t.teaser)}</p>`;
-  if(ls.get("tip")!=="2")h+=`<div id="tip" lang="tr">${HAND}<span>Kelimeye basılı tut, Türkçesi çıksın. Basmaya devam edersen cümlenin tamamını görürsün.</span></div>`;
+  if(ls.get("tip")!=="2")h+=`<div id="tip" lang="tr">${HAND}<span>Bir kelimeye dokun, Türkçesi çıksın. Cümlenin tamamı için parmağını basılı tut.</span></div>`;
   h+=`<div id="body">${body.paras.map(p=>"<p>"+p.s.map(o=>{S.push(o);return sentence(o,S.length-1)}).join(" ")+"</p>").join("")}${t.series&&t.series.part<t.series.of?`<p id="cont" lang="tr">Devamı bir sonraki bölümde</p>`:""}</div>`;
   $("txt").lang=t.lang;$("txt").innerHTML=h;$("end").hidden=false;marks();fbk();
   const nx=texts.find(x=>x.lang===t.lang&&x.date===t.date&&x!==t&&!prog[x.id]);$("next").innerHTML=nx?`<h2 class="sec">Sıradaki</h2>${row(nx)}`:"";
@@ -218,7 +227,7 @@ $("end").onclick=e=>{const b=e.target.closest(".opt [data-k]");if(b){const k=b.d
 const leave=()=>{if(history.state?.r)history.back();else location.hash=""};$("back").onclick=$("sb").onclick=leave;
 let fs=+ls.get("fs")||20;const setF=n=>{fs=Math.min(30,Math.max(16,n));document.body.style.setProperty("--fs",fs);ls.set("fs",fs);closeB()};$("fm").onclick=()=>setF(fs-2);$("fp").onclick=()=>setF(fs+2);setF(fs);
 
-/* basılı tutma: 350 ms kelime, 1000 ms cümle */
+/* dokunma: kelime. 1400 ms basılı tutma: cümle */
 let hold=null;
 function info(el){const o=S[+el.closest(".s").dataset.s],n=+el.dataset.n,k=norm(el.textContent),ph=(o.p||[]).find(p=>n>=p[0]&&n<p[0]+p[1]);const w=o.w?.[k]||body.d?.[k]||"";let pt="";if(ph)pt=[...o.s.matchAll(WR)].slice(ph[0],ph[0]+ph[1]).map(m=>m[0]).join(" ");return{o,k:el.textContent,w,ph:ph?{t:pt,tr:ph[2]}:null}}
 function closeB(){$("bub").hidden=true;document.querySelectorAll(".sel").forEach(e=>e.classList.remove("sel"))}
@@ -228,10 +237,10 @@ function bubble(el,full,prog_){const i=info(el),b=$("bub");document.querySelecto
   b.innerHTML=(full?`<div class="c">${esc(i.o.t)}</div>`:"")+(it.length?it.map(x=>`<div class="it"><div class="o" lang="${cur.lang}">${esc(x.t)}</div><div class="m">${esc(x.tr)}</div>${x.tr==="özel isim"?"":`<div class="r">${btn(x)}</div>`}</div>`).join(""):full?"":`<div class="m">${esc(i.k)}</div>`)+(prog_&&!full?`<div class="hp"><i></i></div>`:"");
   b.dataset.s=el.closest(".s").dataset.s;b.hidden=false;const r=el.getClientRects()[0],bw=b.offsetWidth,bh=b.offsetHeight,vw=document.documentElement.clientWidth;let top=r.top-bh-10;if(top<66)top=r.bottom+10;b.style.left=Math.min(Math.max(14,r.left+r.width/2-bw/2),vw-bw-14)+scrollX+"px";b.style.top=top+scrollY+"px";if(!canSay())b.querySelectorAll(".sp").forEach(x=>x.hidden=true)}
 const endHold=()=>{if(hold){clearTimeout(hold.a);clearTimeout(hold.b);hold=null;$("bub").querySelector(".hp")?.remove()}};
-$("txt").addEventListener("pointerdown",e=>{if(e.button)return;endHold();const el=e.target.closest(".w");if(!$("bub").hidden)closeB();if(!el||!body)return;
-  hold={x:e.clientX,y:e.clientY,a:setTimeout(()=>{bubble(el,false,true);navigator.vibrate?.(12);if(ls.get("tip")!=="2")ls.set("tip","1")},350),b:setTimeout(()=>{bubble(el,true);navigator.vibrate?.(20);ls.set("tip","2");hold=null},1000)}});
+$("txt").addEventListener("pointerdown",e=>{if(e.button)return;endHold();const el=e.target.closest(".w"),same=el&&el.classList.contains("sel")&&!$("bub").hidden;if(!$("bub").hidden)closeB();if(!el||!body)return;
+  hold={x:e.clientX,y:e.clientY,el,same,a:setTimeout(()=>{hold.on=true;bubble(el,false,true)},380),b:setTimeout(()=>{bubble(el,true);navigator.vibrate?.(20);ls.set("tip","2");hold=null},1400)}});
 addEventListener("pointermove",e=>{if(hold&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>12)endHold()});
-for(const x of["pointerup","pointercancel"])addEventListener(x,endHold);
+addEventListener("pointercancel",endHold);addEventListener("pointerup",()=>{const h=hold;endHold();if(h&&!h.on&&!h.same)bubble(h.el,false)});
 $("txt").addEventListener("contextmenu",e=>e.preventDefault());$("txt").addEventListener("selectstart",e=>e.preventDefault());
 document.addEventListener("pointerdown",e=>{if(!$("bub").hidden&&!e.target.closest("#bub")&&!e.target.closest("#txt"))closeB()});
 addEventListener("resize",closeB);
@@ -262,7 +271,7 @@ const due=()=>Object.entries(words).filter(([,w])=>w.box<5&&w.due<=day());
 async function putWord(k,w){words[k]=w;head();try{await db.doc("words/"+k).set(w)}catch{fail()}}
 async function delWord(k){const w=words[k];delete words[k];head();marks();if(tab==="words"&&!cur)wordsV();try{await db.doc("words/"+k).delete()}catch{}toast("Kelime silindi","Geri al",()=>{putWord(k,w);marks();if(tab==="words"&&!cur)wordsV()})}
 function wordsV(){const all=Object.entries(words),d=due(),learned=all.filter(([,w])=>w.box>=5).length,nx=all.filter(([,w])=>w.box<5).map(([,w])=>w.due).sort()[0];
-  $("due").innerHTML=!all.length?`<h2>Kelime listen boş</h2><p style="margin-bottom:0">Bir yazıda bilmediğin kelimeye basılı tut ve Ekle'ye dokun. Kelime, gördüğün cümleyle birlikte buraya gelir.</p>`:d.length?`<h2>${d.length} kelime tekrar bekliyor</h2><p>Cümledeki boşluğu doldur. Bildikçe araları açılır.${learned?" Şimdiye dek "+learned+" kelime öğrendin.":""}</p><button class="btn w" data-go="due">Çalışmaya başla</button>`:`<h2>Bugünlük tekrar yok</h2><p>${nx?"Sıradaki tekrar "+esc(nx===day(1)?"yarın":fmt(nx))+". ":""}İstersen serbest çalış, sıran bozulmaz.</p><button class="btn w" data-go="free">Serbest çalış</button>`;
+  $("due").innerHTML=!all.length?`<h2>Kelime listen boş</h2><p style="margin-bottom:0">Bir yazıda bilmediğin kelimeye dokun, sonra Ekle de. Kelime, gördüğün cümleyle birlikte buraya gelir.</p>`:d.length?`<h2>${d.length} kelime tekrar bekliyor</h2><p>Cümledeki boşluğu doldur. Bildikçe araları açılır.${learned?" Şimdiye dek "+learned+" kelime öğrendin.":""}</p><button class="btn w" data-go="due">Çalışmaya başla</button>`:`<h2>Bugünlük tekrar yok</h2><p>${nx?"Sıradaki tekrar "+esc(nx===day(1)?"yarın":fmt(nx))+". ":""}İstersen serbest çalış, sıran bozulmaz.</p><button class="btn w" data-go="free">Serbest çalış</button>`;
   $("wf").innerHTML=[["all","Hepsi"],["en","İngilizce"],["es","İspanyolca"]].map(([k,n])=>`<button class="chip" data-wf="${k}" aria-pressed="${wf===k}">${n} ${all.filter(([,w])=>k==="all"||w.lang===k).length}</button>`).join("");
   $("q").hidden=$("wf").hidden=!all.length;const q=norm($("q").value.trim()),L=all.filter(([,w])=>(wf==="all"||w.lang===wf)&&(!q||norm(w.word).includes(q)||norm(w.tr).includes(q))).sort((a,b)=>b[1].at-a[1].at);
   $("wl").innerHTML=L.slice(0,300).map(([k,w])=>`<div class="wd"><div><b lang="${esc(w.lang)}">${esc(w.word)}</b> <span class="tr">${esc(w.tr)}</span><div class="box" role="img" aria-label="5 adımdan ${w.box}">${[0,1,2,3,4].map(i=>`<i class="${i<w.box?"f":""}"></i>`).join("")}</div></div><div class="acts">${canSay(w.lang)?`<button class="ic" data-ws="${esc(k)}" aria-label="Dinle">${SPK}</button>`:""}<button class="ic" data-wd="${esc(k)}" aria-label="Sil">${DEL}</button></div><p class="ex" lang="${esc(w.lang)}">${esc(w.s)}</p></div>`).join("")||(all.length?`<p class="empty">Eşleşen kelime yok.</p>`:"")}

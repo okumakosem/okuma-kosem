@@ -4,7 +4,7 @@ const dir = process.argv[2] || "."; const R = /[\p{L}\p{N}]+(?:['-][\p{L}\p{N}]+
 const norm = s => s.replace(/[’‘]/g, "'").toLowerCase();
 const toks = s => (norm(s).match(R) || []);
 const load = l => { try { const j = JSON.parse(fs.readFileSync(path.join(dir, `dict-${l}.json`), "utf8")); return Object.assign(Object.create(null), j.w); } catch { return Object.create(null); } };
-const dicts = { en: load("en"), es: load("es") }; let bad = 0; fs.mkdirSync(path.join(dir, "out"), { recursive: true });
+const dicts = { en: load("en"), es: load("es") }; let bad = 0; const TOP = { en: 0, es: 0 }; fs.mkdirSync(path.join(dir, "out"), { recursive: true });
 const ARTS = "fireworks grass cave clock bus donkey space game robot sea film city forest cafe computer castle home travel music lab".split(" ");
 const KINDS = "gundem oyku dil bilim teknoloji tuhaf kultur gelenek yasam".split(" ");
 for (const f of fs.readdirSync(path.join(dir, "in")).filter(f => f.endsWith(".txt")).sort()) {
@@ -37,11 +37,14 @@ for (const f of fs.readdirSync(path.join(dir, "in")).filter(f => f.endsWith(".tx
     if (Object.keys(W).length) o.w = W; if (p.length) o.p = p;
   }
   for (const [t, s] of miss) err(`anlamı yok: ${t}   <- ${s}`);
-  const words = n - toks(m.title).length, meta = { lang: m.lang, level: m.level, date: m.date, order: +m.order, kind: m.kind, art: m.art, img: m.img, imgBy: m.imgBy || "", title: m.title, titleTr: m.titleTr, teaser: m.teaser, words, min: Math.max(1, Math.round(words / (m.lang === "es" ? 70 : 130))), source: m.source, url: m.url || "", mode: m.mode };
+  const words = n - toks(m.title).length; TOP[m.lang] += words / (m.lang === "es" ? 70 : 130);
+  const meta = { lang: m.lang, level: m.level, date: m.date, order: +m.order, kind: m.kind, art: m.art, img: m.img, imgBy: m.imgBy || "", title: m.title, titleTr: m.titleTr, teaser: m.teaser, words, min: Math.max(1, Math.round(words / (m.lang === "es" ? 70 : 130))), source: m.source, url: m.url || "", mode: m.mode };
   if (m.series) { const [a, b] = m.series.split("|").map(x => x.trim()); const [i, t] = b.split("/"); meta.series = { name: a, part: +i, of: +t }; }
   fs.writeFileSync(path.join(dir, "out", `texts__${m.id}.json`), JSON.stringify(meta)); fs.writeFileSync(path.join(dir, "out", `bodies__${m.id}.json`), JSON.stringify({ title: sents[0][0], paras: P.map(s => ({ s })), d }));
   console.log(`${f}: ${words} kelime, ${P.length} paragraf` + (Object.keys(auto).length ? `\n  sözlükten otomatik (bağlama uyuyor mu bak): ${Object.entries(auto).map(([a, b]) => a + "=" + b).join(", ")}` : ""));
 }
 function BASIC(D, t) { return (D.__basic ||= new Set(D.__b || [])).has(t); }
 for (const l of ["en", "es"]) { const w = { ...dicts[l] }; delete w.__basic; fs.writeFileSync(path.join(dir, "out", `dict-${l}.json`), JSON.stringify({ w })); }
+console.log(`Toplam okuma: İngilizce ${TOP.en.toFixed(1)} dk, İspanyolca ${TOP.es.toFixed(1)} dk`);
+if (process.argv[3] === "gun") for (const l of ["en", "es"]) if (TOP[l] < 10) { bad++; console.log(`HATA ${l}: toplam 10 dakikanın altında, yazı ekle ya da uzat.`); }
 console.log(bad ? `\n${bad} HATA var, düzelt ve tekrar çalıştır.` : "\nTAMAM, hata yok."); process.exit(bad ? 1 : 0);
