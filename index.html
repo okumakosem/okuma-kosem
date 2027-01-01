@@ -31,7 +31,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 [hidden]{display:none!important}
 .wrap{max-width:1040px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--tint),var(--card))}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}.ph img.in{opacity:1}
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--tint),var(--card))}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}.ph img.vis{opacity:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 22px;border-radius:16px;background:var(--b);color:#fff;font-weight:700;font-size:17px}.btn.w{width:100%}.btn.q{background:var(--card);color:var(--ink)}
 .btn:active,.row:active,.hero:active{transform:scale(.985)}.btn,.row,.hero{transition:transform .12s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -161,7 +161,7 @@ let db=null,tab="home",lang=ls.get("lang")==="es"?"es":"en",texts=[],prog={},wor
 
 const src=(t,w,h)=>/^\d+$/.test(t.img||"")?`https://images.pexels.com/photos/${t.img}/pexels-photo-${t.img}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}`:"";
 const ph=(t,w,h,x="")=>`<div class="ph">${src(t,w,h)?`<img src="${src(t,w,h)}" alt="" ${x}>`:""}</div>`;
-document.addEventListener("load",e=>{if(e.target.tagName==="IMG")e.target.classList.add("in")},true);document.addEventListener("error",e=>{if(e.target.tagName==="IMG")e.target.remove()},true);
+document.addEventListener("load",e=>{if(e.target.tagName==="IMG")e.target.classList.add("vis")},true);document.addEventListener("error",e=>{if(e.target.tagName==="IMG")e.target.remove()},true);
 function toast(m,act,fn){const t=$("toast");t.innerHTML=`<span>${esc(m)}</span>`+(act?`<button>${esc(act)}</button>`:"");if(act)t.lastChild.onclick=()=>{t.hidden=true;fn()};t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,act?6000:2600)}
 const fail=()=>toast("Kaydedilemedi, tekrar dene.");
 
