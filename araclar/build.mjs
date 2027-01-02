@@ -1,6 +1,7 @@
 // node build.mjs <klasör>  : in/*.txt + dict-en.json + dict-es.json -> out/texts__ID.json, out/bodies__ID.json, out/dict-XX.json
 import fs from "fs"; import path from "path";
 const dir = process.argv[2] || "."; const R = /[\p{L}\p{N}]+(?:['-][\p{L}\p{N}]+)*/gu;
+const hiz = m => m.lang === "en" ? 130 : /^A1/.test(m.level) ? 50 : 70; // dakikada kelime
 const norm = s => s.replace(/[’‘]/g, "'").toLowerCase();
 const toks = s => (norm(s).match(R) || []);
 const load = l => { try { const j = JSON.parse(fs.readFileSync(path.join(dir, `dict-${l}.json`), "utf8")); return Object.assign(Object.create(null), j.w); } catch { return Object.create(null); } };
@@ -37,8 +38,8 @@ for (const f of fs.readdirSync(path.join(dir, "in")).filter(f => f.endsWith(".tx
     if (Object.keys(W).length) o.w = W; if (p.length) o.p = p;
   }
   for (const [t, s] of miss) err(`anlamı yok: ${t}   <- ${s}`);
-  const words = n - toks(m.title).length; TOP[m.lang] += words / (m.lang === "es" ? 70 : 130);
-  const meta = { lang: m.lang, level: m.level, date: m.date, order: +m.order, kind: m.kind, art: m.art, img: m.img, imgBy: m.imgBy || "", title: m.title, titleTr: m.titleTr, teaser: m.teaser, words, min: Math.max(1, Math.round(words / (m.lang === "es" ? 70 : 130))), source: m.source, url: m.url || "", mode: m.mode };
+  const words = n - toks(m.title).length; TOP[m.lang] += words / (hiz(m));
+  const meta = { lang: m.lang, level: m.level, date: m.date, order: +m.order, kind: m.kind, art: m.art, img: m.img, imgBy: m.imgBy || "", title: m.title, titleTr: m.titleTr, teaser: m.teaser, words, min: Math.max(1, Math.round(words / (hiz(m)))), source: m.source, url: m.url || "", mode: m.mode };
   if (m.series) { const [a, b] = m.series.split("|").map(x => x.trim()); const [i, t] = b.split("/"); meta.series = { name: a, part: +i, of: +t }; }
   fs.writeFileSync(path.join(dir, "out", `texts__${m.id}.json`), JSON.stringify(meta)); fs.writeFileSync(path.join(dir, "out", `bodies__${m.id}.json`), JSON.stringify({ title: sents[0][0], paras: P.map(s => ({ s })), d }));
   console.log(`${f}: ${words} kelime, ${P.length} paragraf` + (Object.keys(auto).length ? `\n  sözlükten otomatik (bağlama uyuyor mu bak): ${Object.entries(auto).map(([a, b]) => a + "=" + b).join(", ")}` : ""));
